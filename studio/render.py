@@ -14,7 +14,7 @@ def part(a):
 if __name__=='__main__':
     os.makedirs('work',exist_ok=True);h=sys.argv[1]
     with sync_playwright() as p:
-        b,g=pg(p,h);T=g.evaluate('T')
+        b,g=pg(p,h);T=g.evaluate('T');SFX=g.evaluate("typeof SFX=='undefined'?null:SFX")
         if sys.argv[2]=='--stills':
             ts=[float(x) for x in sys.argv[3].split(',')]
             for i,t in enumerate(ts):g.evaluate('t=>draw(t)',t);g.screenshot(path=f'work/k{i}.jpg',type='jpeg',quality=90)
@@ -22,6 +22,9 @@ if __name__=='__main__':
         b.close()
     N=round(T[-1]*30);c=[0,N//2,N]
     with ProcessPoolExecutor(2) as x:list(x.map(part,[(h,0,c[0],c[1]),(h,1,c[1],c[2])]))
-    make.music({'scenes':[{'dur':b-a,'type':'x'} for a,b in zip(T,T[1:])]},'work/m.wav');open('work/l.txt','w').write("file 'p0.mp4'\nfile 'p1.mp4'\n")
-    r=sys.argv[3] if len(sys.argv)>3 else '1.0'
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-i','work/l.txt','-i','work/m.wav','-map','0:v','-map','1:a','-c:v','copy','-af',f'asetrate=44100*{r},aresample=48000,atempo={1/float(r):.5f},loudnorm=I=-16:TP=-1.5','-ar','48000','-c:a','aac','-b:a','192k','-t',str(N/30),'-movflags','+faststart',sys.argv[2]],check=True)
+    if SFX:
+        import sound;sound.mix(SFX,T,'work/m.wav',round((float(sys.argv[3])-1)*20) if len(sys.argv)>3 else 0)
+    else:make.music({'scenes':[{'dur':b-a,'type':'x'} for a,b in zip(T,T[1:])]},'work/m.wav')
+    open('work/l.txt','w').write("file 'p0.mp4'\nfile 'p1.mp4'\n")
+    r=sys.argv[3] if len(sys.argv)>3 and not SFX else '1.0';base=48000 if SFX else 44100
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-i','work/l.txt','-i','work/m.wav','-map','0:v','-map','1:a','-c:v','copy','-af',f'asetrate={base}*{r},aresample=48000,atempo={1/float(r):.5f},loudnorm=I=-16:TP=-1.5','-ar','48000','-c:a','aac','-b:a','192k','-t',str(N/30),'-movflags','+faststart',sys.argv[2]],check=True)
