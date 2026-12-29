@@ -4,7 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 import make
 from playwright.sync_api import sync_playwright
 def pg(p,h):
-    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1080,'height':1920});g.on('pageerror',lambda e:print('ERR',e));g.goto((make.H/h).as_uri());g.evaluate("document.fonts.load('700 50px P','가')");g.reload();g.evaluate('document.fonts.ready');return b,g
+    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':1080,'height':1920});g.on('pageerror',lambda e:print('ERR',e));g.goto((make.H/h).as_uri());g.evaluate("document.fonts.load('700 50px P','가')");g.reload();g.evaluate('document.fonts.ready');g.evaluate("typeof READY=='undefined'?0:READY");return b,g
 def part(a):
     h,k,x,y=a
     with sync_playwright() as p:

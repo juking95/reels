@@ -8,3 +8,4 @@
 | instagram.com/reel/DhhpMZvTqHC | 무료 영상 AI | 구독료를 먼저 보여주고 0원으로 반전, 영화 촬영 소품 비유 |
 | instagram.com/reel/DheyvOnqFqA | 3D 비행 게임 | 같은 협곡을 계속 날면서 그래픽 용어를 하나씩 켬, 진행 막대, 멈추지 않는 카메라 |
 | instagram.com/reel/Dhez4bmq5QD | 3D 양과 눈사람 대결 | 똑같은 동작에 효과만 하나씩 추가, "멋있게" 대신 쓸 구체적인 말, 엉뚱하고 귀여운 상대 |
+| instagram.com/reel/DhiEmrSyOTr | 모니터 속 자동 편집 화면(힉스필드 홍보물) | 책상 위 모니터를 찍은 듯한 구도, 타임라인과 손잡이가 저절로 움직임, 완성 과정이 보임. 우리 예시: studio/ep006.html(실제 제작 데이터 사용) |
