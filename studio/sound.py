@@ -1,7 +1,8 @@
 """효과음과 음악. page의 SFX=[[초,종류],...]와 T로 만든다. mix(SFX,T,path,seed)"""
 import numpy as np,wave
 sr=48000
-def mix(SFX,T,path,key=0,bpm=104):
+def mix(SFX,T,path,key=0,bpm=104,vo=()):
+    # vo=[(시작초, 48kHz 음성, 크기)] 해설이 나오면 음악과 효과음을 낮춘다
     D=T[-1];N=int(D*sr);mu=np.zeros((N+sr*3,2));fx=np.zeros_like(mu);r=np.random.default_rng(5)
     def add(b,t,x,g,pan=0):
         a=int(t*sr)
@@ -42,6 +43,11 @@ def mix(SFX,T,path,key=0,bpm=104):
                 x=tt(.075);p=f(base+r.choice([0,2,4,5,7,9]))*(1+.05*S(9*x));ph=np.cumsum(p)/sr;add(fx,u,(S(ph)+.4*S(2*ph)+.25*S(3*ph))*np.sin(np.pi*x/.075)**.7,.12,-.2);u+=.088+(.05 if r.random()<.18 else 0)
     # 말하거나 효과음이 날 때 음악을 살짝 낮춘다
     en=np.convolve(np.abs(fx).max(1),np.ones(4800)/4800,'same');mu*=(1-.42*np.clip(en*14,0,1))[:,None]
-    y=mu+fx;L=int(1.1*sr);ir=r.normal(size=(L,2))*np.exp(-np.arange(L)/sr*5.5)[:,None];ir/=np.sqrt((ir**2).sum(0));M=len(y)+L;w=np.fft.irfft(np.fft.rfft(y,M,axis=0)*np.fft.rfft(ir,M,axis=0),M,axis=0)[:len(y)]
-    y=(y+.13*w)[:N];e=int(.8*sr);y[-e:]*=np.linspace(1,0,e)[:,None];y=np.tanh(y*1.15);y/=np.abs(y).max()/.85
+    vb=np.zeros_like(mu)
+    for t,x,g in vo:
+        x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.17;x=np.tanh(x*1.5)/1.35;add(vb,t,x,g*.95)
+    if len(vo):
+        ev=np.convolve(np.abs(vb).max(1),np.ones(9600)/9600,'same');dk=np.clip(ev*22,0,1);mu*=(1-.62*dk)[:,None];fx*=(1-.45*dk)[:,None]
+    y=mu+fx+vb;L=int(1.1*sr);ir=r.normal(size=(L,2))*np.exp(-np.arange(L)/sr*5.5)[:,None];ir/=np.sqrt((ir**2).sum(0));M=len(y)+L;w=np.fft.irfft(np.fft.rfft(y,M,axis=0)*np.fft.rfft(ir,M,axis=0),M,axis=0)[:len(y)]
+    y=(y+(.05 if len(vo) else .13)*w)[:N];e=int(.8*sr);y[-e:]*=np.linspace(1,0,e)[:,None];y=np.tanh(y*1.15);y/=np.abs(y).max()/.85
     with wave.open(path,'wb') as o:o.setparams((2,2,sr,0,'NONE',''));o.writeframes((y*32767).astype('<i2').tobytes())
