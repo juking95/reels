@@ -4,7 +4,7 @@
 
 ## 고정 설정
 - Metricool blogId `9395339` (인스타 `unreal.reelss`, 유튜브 1개), 시간대 Asia/Seoul
-- 월·수·금 오전 10시 인스타 릴스. **유튜브 쇼츠는 금요일만** 같은 게시물에 추가
+- 월·수·금 오전 10시 **인스타 릴스만**. 유튜브에는 올리지 않는다(2026-12-29 주인 요청: 당분간 인스타만). 주인이 다시 요청할 때만 쇼츠를 추가한다
 - 확인 없이 자동 업로드. 무료 한도 월 20건(채널마다 1건으로 계산)을 넘기지 않는다
 - 영상 링크: `https://raw.githubusercontent.com/juking95/reels/main/videos/<파일명>.mp4`
 
@@ -51,7 +51,7 @@ python3 render.py epNNN.html ../videos/AI-tip-reel-NN.mp4 1.05     # 마지막 �
 
 ## 예약하기
 - `getScheduledPosts`로 그날 게시물이 이미 있는지 먼저 본다. 있으면 새로 만들지 않고 끝낸다.
-- `createScheduledPost`: draft false, autoPublish true, instagramData `{"type":"REEL","showReelOnFeed":true}`. 금요일은 youtube도 추가하고 youtubeData `type short, privacy public, madeForKids false, category EDUCATION, title` 포함.
+- `createScheduledPost`: draft false, autoPublish true, instagramData `{"type":"REEL","showReelOnFeed":true}`. providers는 instagram 하나만 넣는다.
 - 오전 10시가 지났으면 같은 날 낮 12시, 그것도 지났으면 오후 6시. 그 이후면 건너뛴다.
 - 실패하면 같은 요청을 반복하지 말고 `getScheduledPosts`로 확인한다. 중복 게시 금지.
 - 본문: 첫 줄 질문, 핵심 요약, 공유 부탁, 해시태그 5개.
