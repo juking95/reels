@@ -1,0 +1,57 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:P;src:url(font.woff2);font-weight:45 920}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:P;word-break:keep-all;background:#0C5A3F;color:#FFFBEF}
+.a{position:absolute}#lines{inset:0;background:repeating-linear-gradient(0deg,#ffffff0d 0 2px,transparent 2px 96px),repeating-linear-gradient(90deg,#ffffff0d 0 2px,transparent 2px 180px)}
+.h{left:70px;right:70px;top:200px;font-size:118px;font-weight:850;line-height:1.17;letter-spacing:-.045em;opacity:0}.h div{white-space:nowrap}.h em{font-style:normal;color:#FFE14A}
+#paper{left:90px;top:575px;width:900px;height:850px;background:#FBF6E6;box-shadow:0 40px 80px #0006;border-radius:6px;transform-origin:50% 50%}
+#paper h2{font:700 58px 'Noto Serif CJK KR';color:#222;text-align:center;padding-top:44px;letter-spacing:.3em}
+#paper hr{position:absolute;left:50px;right:50px;border:0;height:2px;background:#8a8470}
+#sheet{left:60px;top:590px;width:960px;height:700px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px #0005}
+#sheet i{position:absolute;background:#d5ddd8}#sheet b{position:absolute;font-size:28px;font-weight:600;color:#6c7a73;text-align:center;background:#eef3f0;display:grid;place-items:center}
+.c{white-space:nowrap;color:#1b221e;font-size:46px;font-weight:650;letter-spacing:-.02em;line-height:1}
+#ring{border:10px solid #F0342B;border-radius:22px}
+#scan{left:60px;width:960px;height:10px;background:#FFE14A;box-shadow:0 0 50px 16px #FFE14A99}
+.box{border-radius:36px;background:#fff;color:#14201a;box-shadow:0 30px 60px #0004}
+.small{font-size:32px;font-weight:650;opacity:.7}
+.p{font-size:54px;font-weight:720;letter-spacing:-.035em;line-height:1.32;padding:52px 30px 52px 126px;left:70px;width:940px}.p u{position:absolute;left:34px;top:54px;width:66px;height:66px;border-radius:50%;background:#0C5A3F;color:#FFE14A;text-decoration:none;font-size:42px;font-weight:850;display:grid;place-items:center}
+mark{background:#FFE14A;color:inherit;padding:0 8px;border-radius:8px}
+</style><div id=lines class=a></div>
+<div id=paper class=a><h2>거래명세서</h2><hr style="top:150px"><hr style="top:252px"><hr style="top:664px"></div>
+<div id=sheet class=a></div><div id=cells></div><div id=scan class=a></div><div id=ring class=a></div>
+<div id=cmp class="a box" style="left:70px;top:1335px;width:940px;padding:34px 44px;font-size:52px;font-weight:750;letter-spacing:-.03em;line-height:1.5"><div>종이에 적힌 합계 <span style="float:right">198,000</span></div><div style="color:#D8241C">옮긴 표의 합계 <span style="float:right">158,000</span></div></div>
+<div class="a h" id=h0><div>이 종이 표,</div><div><em>손으로</em> 치세요?</div></div>
+<div class="a h" id=h1><div>사진만 보내면</div><div><em>엑셀 표</em>가 돼요</div></div>
+<div class="a h" id=h2><div>근데 <em>숫자 하나</em>가</div><div>틀릴 수 있어요</div></div>
+<div class="a h" id=h3><div>그래서 사진이랑</div><div><em>이 3줄</em>을 보내요</div></div>
+<div class="a h" id=h4><div>이제 틀린 숫자가</div><div><em>눈에 보여요</em></div></div>
+<div class="a h" id=h5><div>표 자주 치는</div><div>동료에게 <em>공유!</em></div></div>
+<div id=ps></div>
+<div id=rep class="a box" style="left:70px;top:1335px;width:940px;padding:36px 44px;font-size:50px;font-weight:700;letter-spacing:-.03em;line-height:1.4"><div class=small style="margin-bottom:8px">AI 답변</div>합계가 사진보다 <mark>40,000원 적어요.</mark><br>토너 금액을 확인해 주세요.</div>
+<div id=tip class=a style="left:70px;top:1240px;width:940px;font-size:46px;font-weight:650;line-height:1.5;letter-spacing:-.03em">챗GPT, 제미나이 등 사진을 받는 AI면 돼요<br><span style="color:#FFE14A">개인정보와 회사 기밀은 꼭 가리고 보내세요</span></div>
+<div id=ex class="a small" style="left:70px;top:535px">예시 화면</div>
+<script>
+const R=[['품목','수량','단가','금액'],['A4 용지','10','5,500','55,000'],['토너','2','48,000','96,000'],['볼펜','30','700','21,000'],['파일철','20','1,300','26,000'],['합계','','','198,000']];
+const PX=[150,520,690,935],GX=[134,640,820,1002],$=q=>document.querySelector(q),C=x=>Math.max(0,Math.min(1,x)),out=x=>1-(1-C(x))**4,io=x=>{x=C(x);return x*x*(3-2*x)},back=x=>{x=C(x);return 1+2.7*(x-1)**3+1.7*(x-1)**2};
+const sh=$('#sheet');let H='';[['A',50,410],['B',460,140],['C',600,180],['D',780,180]].forEach(([l,x,w])=>{H+=`<b style="left:${x}px;top:0;width:${w}px;height:52px">${l}</b><i style="left:${x}px;top:0;width:2px;height:700px"></i>`});for(let i=0;i<6;i++)H+=`<b style="left:0;top:${52+i*108}px;width:50px;height:108px">${i+1}</b><i style="left:0;top:${52+i*108}px;width:960px;height:2px"></i>`;sh.innerHTML=H;
+const cells=[];R.forEach((r,i)=>r.forEach((s,j)=>{if(!s)return;const d=document.createElement('div');d.className='a c';d.textContent=s;if(i==0||i==5)d.style.fontWeight=850;$('#cells').append(d);
+const a=j?1:0,x=PX[j]-540,y=(i==5?1262:770+i*98)-1000+(i?16:-10),q=-4*Math.PI/180;cells.push({d,i,j,a,w:d.offsetWidth,px:540+x*Math.cos(q)-y*Math.sin(q),py:1000+x*Math.sin(q)+y*Math.cos(q),gx:GX[j],gy:590+52+i*108+31})}));
+const P=['사진 속 표를 <mark>그대로</mark> 옮겨 줘','흐린 글자는 <mark>[확인]</mark>으로 표시해 줘','금액을 더해 <mark>종이 합계와 비교</mark>해 줘'];$('#ps').innerHTML=P.map((x,i)=>`<div class="a box p"><u>${i+1}</u>${x}</div>`).join('');
+const T=[0,2.7,6.6,11.2,18.2,22.6,26.4],ps=[...document.querySelectorAll('.p')];const PH=ps.map(p=>p.offsetHeight);
+const show=(e,o,tr)=>{e.style.opacity=o;if(tr!=null)e.style.transform=tr;e.style.visibility=o<=0?'hidden':'visible'};
+function draw(t){$('#lines').style.transform=`translateY(${-(t*12)%96}px)`;
+for(let i=0;i<6;i++){const a=i?out((t-T[i])/.4):1,b=i<5?C((t-T[i+1]+.12)/.12):0;show($('#h'+i),a*(1-b),`translateY(${(1-a)*60-b*30}px)`)}
+// 종이 -> 시트
+const lift=io((t-2.7)/.6);show($('#paper'),1-io((t-3.3)/.5),`rotate(-4deg) translateY(${lift*40}px) scale(${1+.02*C(t/2.7)})`);
+const sc=C((t-.9)/1.5);show($('#scan'),t>.9&&t<2.5?1:0);$('#scan').style.top=590+sc*830+'px';
+const gone=io((t-T[3])/.35),ret=out((t-T[4])/.45),fin=io((t-T[5])/.35);const vis=(1-gone+ret*gone)*(1-fin);
+const zo=io((t-6.7)/.6)*(1-io((t-9)/.5)),sy=t<T[4]?-gone*200:(1-ret)*200;
+const cam=`translateY(${sy+zo*95}px) scale(${1+.32*zo})`;sh.style.transformOrigin='900px 340px';show(sh,out((t-2.9)/.5)*vis,cam);$('#cells').style.cssText=`position:absolute;inset:0;transform-origin:960px 930px;transform:${cam};opacity:${vis};`;
+const wrong=t>=5.6;cells.forEach((c,n)=>{const p=io((t-3-n*.075)/.55);const s=c.i==2&&c.j==3&&wrong?'56,000':R[c.i][c.j];if(c.d.textContent!=s)c.d.textContent=s;
+const x=c.px+(c.gx-c.px)*p,y=c.py+(c.gy-c.py)*p-Math.sin(p*Math.PI)*90;c.d.style.left=x+'px';c.d.style.top=y+'px';c.d.style.fontFamily=p<.5?"'Noto Serif CJK KR'":'P';c.d.style.transform=`translateX(${-100*c.a}%) rotate(${-4*(1-p)}deg) scale(${1+.25*Math.sin(p*Math.PI)})`;
+const hot=c.i==2&&c.j==3&&t>6.9;c.d.style.color=hot?'#D8241C':'#1b221e'; if(c.i==5&&c.j==3&&t>=5.6&&c.d.textContent!='158,000')c.d.textContent='158,000'});
+const r=back((t-7)/.35),rv=t>7&&t<T[3]||t>T[4]+.9;const g=$('#ring');g.style.left='834px';g.style.top='866px';g.style.width='190px';g.style.height='92px';g.style.transformOrigin='126px 64px';show(g,rv?vis:0,(t<T[3]?cam+` scale(${2-r})`:`scale(${2-back((t-T[4]-.9)/.35)})`));
+show($('#cmp'),out((t-9.1)/.35)*(1-gone),`translateY(${(1-out((t-9.1)/.35))*80}px)`);
+let y=610;ps.forEach((p,i)=>{const a=T[3]+.7+i*1.75,b=back((t-a)/.45);const o=C((t-a)/.12),leave=io((t-T[4]+.15)/.2),again=out((t-T[5]-.1-i*.08)/.4);p.style.top=y+'px';y+=PH[i]+36;const f=t<T[5]?o*(1-leave):again;show(p,f,t<T[5]?`scale(${.8+.2*b})`:`translateY(${(1-again)*60}px)`)});
+show($('#rep'),C((t-T[4]-.8)/.12)*(1-fin),`scale(${.8+.2*back((t-T[4]-.8)/.4)})`);
+show($('#tip'),out((t-T[5]-.6)/.4));show($('#ex'),t>3.4&&t<T[3]||t>T[4]+.2&&t<T[5]?.75:0)}
+</script>
