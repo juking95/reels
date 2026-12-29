@@ -1,7 +1,7 @@
 """으스스한 이야기용 소리. mix(SFX,D,path,vo)  vo=[(초,48kHz 음성,크기)]"""
 import numpy as np,wave
 sr=48000
-def mix(SFX,D,path,vo=(),turn=12.9):
+def mix(SFX,D,path,vo=(),turn=12.9,calm=None,hi0=23.4):
     N=int(D*sr);r=np.random.default_rng(9);mu=np.zeros((N+sr*4,2));fx=np.zeros_like(mu);vb=np.zeros_like(mu);tt=lambda d:np.arange(int(d*sr))/sr;S=lambda p:np.sin(2*np.pi*p);f=lambda n:440*2**((n-69)/12)
     def add(b,t,x,g,pan=0):
         a=max(0,int(t*sr));x=x[:max(0,len(b)-a)];l,q=np.cos((pan+1)*np.pi/4),np.sin((pan+1)*np.pi/4);b[a:a+len(x)]+=1.3*g*np.stack([x*l,x*q],1)
@@ -18,10 +18,13 @@ def mix(SFX,D,path,vo=(),turn=12.9):
     t=turn+.9;k=0
     while t<D-7.5:
         n=mel[k%12]
-        if n:add(mu,t,box(n+12,2.4,-.35*r.random()),.05,.5*np.sin(k*1.7))
+        if n and not(calm and calm[0]-1.2<t<calm[1]):add(mu,t,box(n+12,2.4,-.35*r.random()),.05,.5*np.sin(k*1.7))
         t+=.86+.25*r.random();k+=1
-    x=tt(D);env=np.clip((x-turn+.5)/6,0,1);dr=S(55*x+.4*S(.13*x))+.6*S(58.3*x)+.35*S(82.6*x+.2*S(.21*x));add(mu,0,dr*(.018+.085*env),1);add(mu,0,lp(ns(D),140)*(.12+.3*env)*(1+.4*S(.11*x)),.8)
-    hi=S(1244*x+2*S(.3*x))+S(1318*x+2*S(.23*x));add(mu,0,hi*np.clip((x-23.4)/13,0,1)**2*.022,1,.3)
+    x=tt(D);env=np.clip((x-turn+.5)/6,0,1);cm=np.ones(len(x)) if not calm else 1-np.clip((x-calm[0])*2,0,1)*np.clip((calm[1]-x)*12,0,1);dr=S(55*x+.4*S(.13*x))+.6*S(58.3*x)+.35*S(82.6*x+.2*S(.21*x));add(mu,0,dr*(.018+.085*env)*cm,1);add(mu,0,lp(ns(D),140)*(.12+.3*env)*(1+.4*S(.11*x))*cm,.8)
+    hi=S(1244*x+2*S(.3*x))+S(1318*x+2*S(.23*x));add(mu,0,hi*np.clip((x-hi0)/13,0,1)**2*.022*cm,1,.3)
+    if calm:
+        for i,n in enumerate([72,76,79,84,79,76,77,81,84,81]):
+            if calm[0]+.1+i*.44<calm[1]-.2:add(mu,calm[0]+.1+i*.44,box(n),.085,.3*(-1)**i)
     for t,k in SFX:
         if k=='print':
             x=tt(.95);add(fx,t,(S(210*x+.6*S(31*x))*.5+lp(ns(.95),6)*.9)*(np.sin(2*np.pi*7*x)>-.3)*np.minimum(1,x*30)*np.minimum(1,(.95-x)*20),.13,.15)
