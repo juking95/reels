@@ -1,0 +1,55 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:P;src:url(font.woff2);font-weight:45 920}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:P;word-break:keep-all;letter-spacing:-.04em;color:#fff;background:#889}
+canvas{position:absolute;inset:0}#sh{position:absolute;inset:0;background:linear-gradient(#0008,#0000 38%,#0000 62%,#0007)}
+.a{position:absolute}#h{left:70px;top:200px;font-size:124px;font-weight:850;line-height:1.15;white-space:nowrap;text-shadow:0 6px 30px #0006}#h em{font-style:normal;color:#FFD65A}
+#dots{left:70px;top:150px;display:flex;gap:12px}#dots i{width:70px;height:12px;border-radius:9px;background:#fff5}#dots b{display:block;height:100%;border-radius:9px;background:#FFD65A}
+#p{left:70px;top:1290px;width:940px;border-radius:40px;background:#fffffff2;color:#1b1c2b;padding:38px 46px;font-size:60px;font-weight:750;box-shadow:0 30px 60px #0005}#p small{display:block;font-size:36px;font-weight:650;opacity:.6;margin-bottom:10px}#p em{font-style:normal;background:#FFD65A;border-radius:10px;padding:0 10px}
+.lb{top:1290px;font-size:52px;font-weight:800;background:#1b1c2be6;border-radius:99px;padding:18px 40px}#bar{top:0;width:10px;height:1920px;background:#fff}
+#li{left:70px;top:560px;width:940px;display:flex;flex-direction:column;gap:20px}#li div{background:#fffffff2;color:#1b1c2b;border-radius:30px;padding:26px 40px;font-size:58px;font-weight:780}#li u{text-decoration:none;color:#D9480F;margin-right:24px}
+#cta{left:70px;top:1310px;font-size:54px;font-weight:800;text-shadow:0 4px 20px #0008}
+</style><canvas id=c width=1080 height=1920></canvas><div id=sh></div><div id=dots class=a></div><div id=h class=a></div><div id=p class=a></div><div id=bar class=a></div><div id=l1 class="a lb" style="left:70px">“예쁘게”</div><div id=l2 class="a lb" style="right:70px">“노을빛으로”</div><div id=li class=a></div><div id=cta class=a>그림 AI 쓰는 친구에게 공유하세요</div>
+<script src=three.min.js></script><script>
+const T=[0,2.8,6.2,9.6,13,16.4,19.8,23.2,27.2],X=THREE,C=x=>Math.max(0,Math.min(1,x)),io=x=>{x=C(x);return x*x*(3-2*x)},out=x=>1-(1-C(x))**4,back=x=>{x=C(x);return 1+2.7*(x-1)**3+1.7*(x-1)**2};
+const HT=['AI 그림이 왜<br><em>밋밋할까요?</em>','<em>긴 그림자</em>','<em>노을빛</em>','<em>역광</em>','<em>새벽 안개</em>','<em>창문 불빛</em>','바뀐 건<br><em>빛</em>뿐이에요','<em>빛</em>을 적어<br>주세요'];
+const PR=['예쁘게 그려 줘','<em>그림자를 길게</em> 그려 줘','<em>노을빛으로</em> 그려 줘','<em>해를 등지게</em> 그려 줘','<em>안개 낀 새벽</em>으로 그려 줘','<em>밤, 창문 불빛만</em> 켜 줘'];
+const L=['그림자를 길게','노을빛으로','해를 등지게','안개 낀 새벽','밤, 창문 불빛만'];document.querySelector('#li').innerHTML=L.map((x,i)=>`<div><u>${i+1}</u>${x}</div>`).join('');document.querySelector('#dots').innerHTML='<i><b></b></i>'.repeat(5);
+// 빛 설정: 해 위치, 해 색, 세기, 하늘빛, 땅빛, 주변 세기, 하늘 위/아래, 안개색, 안개, 창문
+const K=[
+{s:[2,14,6],sc:'#ffffff',si:.35,a:'#ffffff',b:'#ffffff',ai:2.6,u:'#b9c3cc',d:'#d5dade',f:'#ccd3d8',fd:.0,w:0},
+{s:[-9,5,12],sc:'#fff0d2',si:4.2,a:'#bfe0ff',b:'#7f9a6a',ai:.9,u:'#4aa3ea',d:'#d3ecff',f:'#cfe8ff',fd:.002,w:0},
+{s:[-13,4.2,6],sc:'#ff8a3c',si:5.5,a:'#ff9f8a',b:'#6a4a7a',ai:.85,u:'#5b3f8f',d:'#ff9a56',f:'#ff9d68',fd:.006,w:.35},
+{s:[-11,5,-10],sc:'#ffe2a0',si:7,a:'#8f8fb5',b:'#3b3350',ai:.55,u:'#e8a95a',d:'#fff0c4',f:'#ffdf9e',fd:.01,w:.1},
+{s:[6,8,-8],sc:'#c9defa',si:1.1,a:'#b8cbe2',b:'#7b8ba3',ai:1.35,u:'#8fa6c2',d:'#d3deea',f:'#c6d3e2',fd:.026,w:.8},
+{s:[-6,10,-6],sc:'#7f9cff',si:.75,a:'#33427e',b:'#141630',ai:.7,u:'#070b24',d:'#27336a',f:'#1b2450',fd:.005,w:1}];
+const r=new X.WebGLRenderer({canvas:document.querySelector('#c'),antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(1080,1920,false);r.shadowMap.enabled=true;r.shadowMap.type=X.PCFShadowMap;r.toneMapping=X.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.autoClear=false;
+const S=new X.Scene(),cam=new X.PerspectiveCamera(33,1080/1920,.1,300);S.fog=new X.FogExp2('#fff',0);
+const M=(c,o={})=>new X.MeshStandardMaterial({color:c,roughness:.85,flatShading:true,...o}),add=(g,m,x,y,z,p=S)=>{const o=new X.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const sun=new X.DirectionalLight('#fff',1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:.5,far:50});sun.shadow.bias=-.0006;sun.shadow.normalBias=.04;S.add(sun);const hemi=new X.HemisphereLight('#fff','#fff',1);S.add(hemi);
+const sky=new X.Mesh(new X.SphereGeometry(120,32,16),new X.ShaderMaterial({side:X.BackSide,depthWrite:false,fog:false,uniforms:{u:{value:new X.Color},d:{value:new X.Color},s:{value:new X.Vector3},c:{value:new X.Color},g:{value:0}},vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 u,d,s,c;uniform float g;varying vec3 v;void main(){vec3 q=mix(d,u,smoothstep(-.05,.5,v.y));float k=max(dot(normalize(v),normalize(s)),0.);q+=c*g*(pow(k,12.)*.35+smoothstep(.9965,.9975,k)*.9);gl_FragColor=vec4(q,1.);\n#include <colorspace_fragment>\n}'}));S.add(sky);
+// 섬
+const gr=new X.CylinderGeometry(6.4,5.4,1.2,40,1);add(gr,M('#6fae57'),0,-.6,0);add(new X.CylinderGeometry(5.4,1.6,2.6,14,3),M('#a07a5a'),0,-2.5,0);
+add(new X.CylinderGeometry(1.7,1.7,.06,28),M('#4d9fc4',{roughness:.15,metalness:.3}),2.7,.02,2.6);
+const h=new X.Group();S.add(h);h.position.set(-.5,0,-.6);h.rotation.y=.45;add(new X.BoxGeometry(3.2,2.3,2.7),M('#f3e6cf'),0,1.15,0,h);const rf=add(new X.ConeGeometry(2.75,1.75,4),M('#c9503c'),0,3.15,0,h);rf.rotation.y=Math.PI/4;rf.scale.set(1.12,1,.98);add(new X.BoxGeometry(.45,1.3,.45),M('#8d5a4a'),.9,3.3,-.35,h);add(new X.BoxGeometry(.75,1.35,.1),M('#6b4430'),0,.68,1.37,h);
+const wm=M('#8fb4c4',{emissive:'#ffb648',emissiveIntensity:0,roughness:.3});[[-1.05,1.3,1.36,0],[1.05,1.3,1.36,0],[1.62,1.3,0,1]].forEach(([x,y,z,q])=>{const w=add(new X.BoxGeometry(.65,.7,.08),wm,x,y,z,h);if(q)w.rotation.y=Math.PI/2;w.castShadow=false});
+const pl=[[-1.05,1.2,2.9],[1.05,1.2,2.9],[3.1,1.2,0]].map(p=>{const l=new X.PointLight('#ffae45',0,9,1.6);l.position.set(...p);h.add(l);return l});
+for(const [x,z,s] of [[-3.9,-1.9,1.25],[-4.4,1.1,.95],[3.2,-2.7,1.35],[4.6,-.6,.9],[-2.2,-4.2,1.1],[1.4,-4.5,.95],[-3.1,3.1,.75]]){const t=new X.Group();t.position.set(x,0,z);t.scale.setScalar(s);S.add(t);add(new X.CylinderGeometry(.16,.22,.8,7),M('#73503a'),0,.4,0,t);[[1.05,1.5,1.3],[.82,1.3,2.1],[.55,1.1,2.85]].forEach(([a,b,y])=>add(new X.ConeGeometry(a,b,8),M('#3f7f4c'),0,y,0,t))}
+for(let i=0;i<9;i++){const s=add(new X.CylinderGeometry(.34,.36,.08,9),M('#cfc5b4'),.25+i*.16+(i%2)*.14,.04,1.2+i*.5);s.scale.z=.8}
+for(let i=0;i<14;i++){const a=R()*6.28,d=4.2+R()*1.7;add(new X.IcosahedronGeometry(.14+R()*.2,0),M('#a59c90'),Math.cos(a)*d,.08,Math.sin(a)*d)}
+const cl=[],cmat=M('#fff',{emissive:'#fff',emissiveIntensity:.55});for(let i=0;i<6;i++){const g=new X.Group();S.add(g);for(let j=0;j<4;j++)add(new X.IcosahedronGeometry(.55+R()*.5,1),cmat,j*.75-1.1,R()*.3,R()*.4,g).castShadow=false;g.position.set(-9+i*3.7,7+R()*2.4,-9-R()*4);cl.push(g)}
+const st=new X.BufferGeometry(),sv=[];for(let i=0;i<260;i++){const a=R()*6.28,e=.12+R()*1.2;sv.push(Math.cos(a)*Math.cos(e)*90,Math.sin(e)*90,Math.sin(a)*Math.cos(e)*90)}st.setAttribute('position',new X.Float32BufferAttribute(sv,3));const sm=new X.PointsMaterial({color:'#fff',size:3,sizeAttenuation:false,transparent:true,fog:false});S.add(new X.Points(st,sm));
+const c1=new X.Color,c2=new X.Color,mc=(o,a,b,p)=>o.copy(c1.set(a)).lerp(c2.set(b),p),mn=(a,b,p)=>a+(b-a)*p;
+function light(a,b,p){const A=K[a],B=K[b];sun.position.set(...A.s.map((v,i)=>mn(v,B.s[i],p)));mc(sun.color,A.sc,B.sc,p);sun.intensity=mn(A.si,B.si,p);mc(hemi.color,A.a,B.a,p);mc(hemi.groundColor,A.b,B.b,p);hemi.intensity=mn(A.ai,B.ai,p);const U=sky.material.uniforms;mc(U.u.value,A.u,B.u,p);mc(U.d.value,A.d,B.d,p);cmat.emissive.copy(U.d.value);U.s.value.copy(sun.position);mc(U.c.value,A.sc,B.sc,p);U.g.value=mn(a==0||a==5?0:1,b==0||b==5?0:1,p);mc(S.fog.color,A.f,B.f,p);S.fog.density=mn(A.fd,B.fd,p);const w=mn(A.w,B.w,p);wm.emissiveIntensity=w*5;pl.forEach(l=>l.intensity=w*w*11);sm.opacity=mn(a==5?1:0,b==5?1:0,p);r.shadowMap.needsUpdate=true}
+const $=q=>document.querySelector(q),vis=(q,o)=>{$(q).style.opacity=o;$(q).style.visibility=o<=0?'hidden':'visible'};
+function draw(t){let i=0;while(i<T.length-2&&t>=T[i+1])i++;const u=t-T[i],Q=T[i+1]-T[i];
+const an=.35+Math.sin(t*.16)*.55,D=37-t*.06;cam.position.set(Math.sin(an)*D,11.5,Math.cos(an)*D);cam.lookAt(0,.2,0);cl.forEach((g,k)=>g.position.x=-9+k*3.7+t*.12);sky.position.copy(cam.position);
+r.setScissorTest(false);r.clear();
+if(i==6){const x=1080*(1-io((u-.3)/1.1)*.5+Math.sin(C((u-1.5)/1.9)*6.28)*.22);r.setScissorTest(true);light(0,0,0);r.setScissor(0,0,x,1920);r.render(S,cam);light(2,2,0);r.setScissor(x,0,1080-x,1920);r.render(S,cam);$('#bar').style.left=x-5+'px'}
+else{const b=i<6?i:5,a=Math.max(0,i==7?2:b-1);light(a,b,i?io((u-.35)/.55):1);r.render(S,cam)}
+vis('#bar',i==6?1:0);vis('#l1',i==6?C((u-.5)/.2):0);vis('#l2',i==6?C((u-1.1)/.2):0);
+$('#h').innerHTML!=HT[i]&&($('#h').innerHTML=HT[i]);const a=i?back(u/.4):1;$('#h').style.transform=`translateY(${(1-a)*60}px)`;$('#h').style.opacity=i?C(u/.12):1;$('#h').style.fontSize=i>0&&i<6?'160px':'124px';
+vis('#dots',i>0&&i<6?1:0);document.querySelectorAll('#dots b').forEach((b,k)=>b.style.width=(k<i-1?100:k>i-1?0:C(u/Q)*100)+'%');
+vis('#p',i<6?1:0);if(i<6){const s=`<small>${i?'이렇게 바꿔 보세요':'보통은 이렇게 써요'}</small>${PR[i]}`;if($('#p').dataset.i!=i){$('#p').innerHTML=s;$('#p').dataset.i=i}$('#p').style.transform=`scale(${i?.9+.1*back(u/.35):1})`}
+vis('#li',i==7?1:0);document.querySelectorAll('#li div').forEach((e,k)=>{const x=u-.25-k*.13;e.style.opacity=C(x/.1);e.style.transform=`translateX(${(1-back(x/.4))*300}px)`});vis('#cta',i==7?C((u-1.2)/.3):0)}
+</script>
