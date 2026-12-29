@@ -8,11 +8,11 @@ def setup():
     try:import sherpa_onnx
     except ImportError:subprocess.run([sys.executable,'-m','pip','install','-q','--break-system-packages','sherpa-onnx'],check=True)
 _t=None
-def say(text,sid=0,speed=1.05,steps=16):
+def say(text,sid=0,speed=1.05,steps=16,lang='ko'):
     global _t
     import sherpa_onnx as s
     if _t is None:
         p=lambda n:str(D/n);m=s.OfflineTtsModelConfig(supertonic=s.OfflineTtsSupertonicModelConfig(p('duration_predictor.int8.onnx'),p('text_encoder.int8.onnx'),p('vector_estimator.int8.onnx'),p('vocoder.int8.onnx'),p('tts.json'),p('unicode_indexer.bin'),p('voice.bin')),num_threads=2,provider='cpu');_t=s.OfflineTts(s.OfflineTtsConfig(model=m))
-    g=s.GenerationConfig();g.sid=sid;g.speed=speed;g.num_steps=steps;g.extra={'lang':'ko'}
+    g=s.GenerationConfig();g.sid=sid;g.speed=speed;g.num_steps=steps;g.extra={'lang':lang}
     a=_t.generate(text,g);x=np.array(a.samples,dtype=np.float64);i=np.where(np.abs(x)>.01)[0];x=x[max(0,i[0]-400):i[-1]+1500]
     n=int(len(x)*48000/a.sample_rate);return np.interp(np.arange(n)*a.sample_rate/48000,np.arange(len(x)),x) if a.sample_rate!=48000 else x
