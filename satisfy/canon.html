@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:P;src:url(font.woff2);font-weight:45 920}body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas><script src=canon.js></script><script>
+const c=document.querySelector('#c').getContext('2d'),CX=540,CY=812,R=452,TAU=Math.PI*2,C=x=>Math.max(0,Math.min(1,x)),io=x=>{x=C(x);return x*x*(3-2*x)},out=x=>1-(1-C(x))**3,H=(h,s,l,a=1)=>`hsla(${h},${s}%,${l}%,${a})`,rnd=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
+const LEN=D.L,END=D.end,HU=[44,186,318],SC=[2,4,6,7,9,11,13].map(x=>x%12),DI=n=>{const o=Math.floor((n-59)/12),k=[11,1,2,4,6,7,9].indexOf(n%12);return o*7+(k<0?0:k)};
+const NP=15,ang=n=>-Math.PI/2+DI(n)*TAU*4/NP,pos=n=>[CX+Math.cos(ang(n))*(R-24),CY+Math.sin(ang(n))*(R-24)];
+// 각 공이 지나는 길
+const SEG=D.V.map(ev=>ev.slice(1).map((e,i)=>({t0:ev[i][0],t1:e[0],a:pos(ev[i][1]),b:pos(e[1]),same:ev[i][1]==e[1]})));
+const ball=(v,t)=>{const ev=D.V[v];if(t<ev[0][0]){const u=C((t-ev[0][0]+.62)/.62),p=pos(ev[0][1]);return [CX+(p[0]-CX)*u*u,CY+(p[1]-CY)*u*u]}if(t>=END){const p=pos(74),u=C((t-END)/1.1),a=ang(74)+v*TAU/3*io(u)+(t-END)*1.5*io(u),q=(R-24)*(1-.62*io(u));return [CX+Math.cos(a)*q,CY+Math.sin(a)*q]}const s=SEG[v].find(s=>t<s.t1),u=(t-s.t0)/(s.t1-s.t0);if(s.same){const k=.3*Math.sin(u*Math.PI);return [s.a[0]+(CX-s.a[0])*k,s.a[1]+(CY-s.a[1])*k]}return [s.a[0]+(s.b[0]-s.a[0])*u,s.a[1]+(s.b[1]-s.a[1])*u]};
+const LO=57,HI=89,BL=n=>[1,3,6,8,10].includes(n%12),KW=[];for(let n=LO;n<=HI;n++)if(!BL(n))KW.push(n);const kw=940/KW.length,KX={};KW.forEach((n,i)=>KX[n]=70+i*kw);for(let n=LO;n<=HI;n++)if(BL(n))KX[n]=KX[n-1]+kw*.68;const KY=1352,KH=190;
+const say=(s,y,q,col,w=850)=>{c.textAlign='center';c.textBaseline='alphabetic';c.letterSpacing='-2px';c.font=`${w} ${q}px P`;c.lineJoin='round';c.lineWidth=q*.2;c.strokeStyle='#05060fcc';c.strokeText(s,540,y);c.fillStyle=col;c.fillText(s,540,y)};
+const T=[0,LEN];
+function draw(t){const p=C(t/END),fin=t-END,hits=[];D.V.forEach((ev,v)=>ev.forEach(e=>{if(e[0]<=t&&t-e[0]<.9)hits.push([t-e[0],e[1],v])}));const be=D.bass.filter(b=>b[0]<=t).pop(),bp=be?Math.exp(-(t-be[0])*4):0,h0=230+60*p;
+c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';const g=c.createRadialGradient(CX,CY,60,CX,CY,1250);g.addColorStop(0,H(h0,50,13+5*bp+(fin>0?14*Math.exp(-fin*1.6):0)));g.addColorStop(.55,H(h0+18,50,7));g.addColorStop(1,H(h0+30,55,3));c.fillStyle=g;c.fillRect(0,0,1080,1920);
+for(let i=0;i<80;i++){const y=(rnd(i,1)*1920-t*(8+22*rnd(i,2))+3840)%1920;c.fillStyle=H(h0+20,70,80,.05+.16*rnd(i,3));c.beginPath();c.arc(rnd(i,4)*1080,y,1+2.2*rnd(i,5),0,TAU);c.fill()}
+c.globalCompositeOperation='lighter';c.lineCap='round';
+// 지나간 길이 빛의 무늬로 남는다
+const rot=fin>0?fin*.16*io(fin/.8):0;c.save();c.translate(CX,CY);c.rotate(rot);c.scale(1+.02*bp*(fin<0),1+.02*bp*(fin<0));c.translate(-CX,-CY);
+SEG.forEach((S,v)=>S.forEach(s=>{if(s.t0>t||s.same)return;const u=C((t-s.t0)/(s.t1-s.t0)),age=t-s.t1,x=s.a[0]+(s.b[0]-s.a[0])*u,y=s.a[1]+(s.b[1]-s.a[1])*u,al=.035+.62*Math.exp(-Math.max(0,age)*1.5)+(fin>0?.22*C(fin/.12)*Math.exp(-fin*.75):0);c.strokeStyle=H(HU[v],95,62,al*.34);c.lineWidth=13;c.beginPath();c.moveTo(...s.a);c.lineTo(x,y);c.stroke();c.strokeStyle=H(HU[v],95,72,al);c.lineWidth=3.2;c.stroke()}));c.restore();
+// 고리: 부딪힌 자리가 출렁인다
+c.beginPath();for(let i=0;i<=240;i++){const a=i/240*TAU;let q=R+6;for(const [u,n] of hits){let d=(a-ang(n)+Math.PI*41)%TAU-Math.PI;q+=17*Math.exp(-u*6)*Math.cos(u*34)*Math.exp(-d*d*20)}const x=CX+Math.cos(a)*q,y=CY+Math.sin(a)*q;i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();c.strokeStyle=H(h0+10,90,66,.22+.2*bp);c.lineWidth=28;c.stroke();c.strokeStyle=H(h0+10,85,80,.95);c.lineWidth=8;c.stroke();
+for(let i=0;i<NP;i++){const a=-Math.PI/2+i*TAU/NP;c.fillStyle='#ffffff66';c.beginPath();c.arc(CX+Math.cos(a)*(R-24),CY+Math.sin(a)*(R-24),4,0,TAU);c.fill()}
+for(const [u,n,v] of hits){const [x,y]=pos(n),e=Math.exp(-u*6),G=c.createRadialGradient(x,y,2,x,y,110);G.addColorStop(0,H(HU[v],100,75,.8*e));G.addColorStop(1,H(HU[v],100,60,0));c.fillStyle=G;c.beginPath();c.arc(x,y,110,0,TAU);c.fill();c.strokeStyle=H(HU[v],100,76,C(1-u/.5)*.8);c.lineWidth=4;c.beginPath();c.arc(x,y,14+70*out(u/.5),0,TAU);c.stroke();for(let i=0;i<8;i++){const a=ang(n)+Math.PI+(rnd(i,n+v)-.5)*2.6,s=(60+200*rnd(i,n*3+v))*out(u/.5);if(u<.5){c.fillStyle=H(HU[v],100,80,1-u/.5);c.beginPath();c.arc(x+Math.cos(a)*s,y+Math.sin(a)*s,4.5*(1-u/.5)+.4,0,TAU);c.fill()}}}
+// 공
+D.V.forEach((ev,v)=>{const st=ev[0][0]-.62;if(t<st)return;for(let i=70;i>0;i--){const q=ball(v,Math.max(st,t-i*.0042));c.fillStyle=H(HU[v],98,60,.17*(1-i/71)**1.4);c.beginPath();c.arc(q[0],q[1],19*(1-i/92),0,TAU);c.fill()}const [x,y]=ball(v,t),z=out((t-st)/.3),G=c.createRadialGradient(x,y,4,x,y,95);G.addColorStop(0,H(HU[v],100,80,.75));G.addColorStop(1,H(HU[v],100,70,0));c.fillStyle=G;c.beginPath();c.arc(x,y,95*z,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x,y,18*z,0,TAU);c.fill()});
+if(fin>0){c.strokeStyle=H(50,100,85,.7*C(1-fin/.9));c.lineWidth=8;c.beginPath();c.arc(CX,CY,R+out(fin/.9)*420,0,TAU);c.stroke()}
+c.globalCompositeOperation='source-over';
+const lit={};hits.sort((a,b)=>b[0]-a[0]).forEach(([u,n,v])=>{if(u<.7)lit[n]=[Math.exp(-u*5),HU[v]]});
+const key=(n,b)=>{const x=KX[n],w=b?kw*.62:kw-5,h=b?KH*.6:KH,L=lit[n],a=L?L[0]:0;if(L){c.globalCompositeOperation='lighter';const g=c.createLinearGradient(0,KY-150*a,0,KY);g.addColorStop(0,H(L[1],95,60,0));g.addColorStop(1,H(L[1],95,60,.7*a));c.fillStyle=g;c.fillRect(x-3,KY-150,w+6,150);c.globalCompositeOperation='source-over'}c.fillStyle=L?`color-mix(in srgb,${H(L[1],95,62)} ${Math.round(a*100)}%,${b?'#15162a':'#e9ebf7'})`:b?'#15162a':'#e9ebf7';c.beginPath();c.roundRect(x,KY+(L?7*a:0),w,h,[3,3,9,9]);c.fill()};
+c.fillStyle='#0a0b18cc';c.beginPath();c.roundRect(52,KY-12,976,KH+30,20);c.fill();KW.forEach(n=>key(n,0));for(let n=LO;n<=HI;n++)if(BL(n))key(n,1);
+const nb=D.V.filter(e=>t>=e[0][0]).length;say('3 balls. Same song.',186,72,'#fff');say(fin>0?'Together at last.':nb<2?'Wait for the echo...':nb<3?'One more is coming...':'Each one starts later.',274,58,fin>0?'#8dffb0':H(48,100,68));
+c.letterSpacing='0px';c.textAlign='center';c.font='650 38px P';c.fillStyle='#b9c0e6';c.fillText('Canon in D  ·  Pachelbel',540,1600);
+D.V.forEach((ev,v)=>{const on=t>=ev[0][0],u=t-ev[0][0],x=540+(v-1)*96,k=on?1+.5*Math.exp(-u*6):1;c.fillStyle=on?H(HU[v],95,64):'#ffffff22';if(on){c.save();c.shadowColor=H(HU[v],100,60);c.shadowBlur=34}c.beginPath();c.arc(x,1668,20*k,0,TAU);c.fill();if(on)c.restore()})}
+const READY=document.fonts.load('800 60px P','AZaz09·./!?').then(()=>draw(0));
+</script>

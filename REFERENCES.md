@@ -65,3 +65,5 @@
 - 공통점: 평범한 것이 소리가 됨 → 하나씩 쌓임 → 마지막에 완성이나 정답. 질문으로 댓글을 부름. (모두 화면만 넘겨 보았고 소리는 못 들음)
 - **주인 방향(2026-12-31): 꼭 공이 아니어도 되니 우리만의 것을 새로 창작한다.** 첫 창작 시안: 잠 못 드는 아파트(videos/yt-sleepless-building.mp4, satisfy/dots.html#night). 눈 달린 동그란 이웃들과 화난 달님이 우리 캐릭터. 곡은 저작권이 끝난 것만(그리그 산왕의 궁전에서).
 - 다른 시안: 물컵 연주(yt-water-glasses), 하트 친구(yt-heart-friends), 집까지 달리기(yt-race-home). 만드는 법: satisfy/ 폴더, `PG=dots.html#이름 python3 r2.py 결과.mp4`, 움직임 계산은 `node 이름.sim.js`나 `python3 night.data.py`.
+- **주인 결정(2026-12-31 아침): 유튜브는 "엘리제" 느낌이 가장 좋다.** 앞으로 유튜브 스타일: 어두운 배경, 빛나는 고리와 공, 긴 빛 꼬리, 아래 피아노 건반, 저작권이 끝난 클래식이 완성되는 흐름. 눈 달린 캐릭터와 밝은 색 시안(아파트, 물컵, 달리기, 하트)은 보관한다.
+- 같은 스타일 2편: 캐논(videos/yt-canon-three-balls.mp4, satisfy/canon.*). 공 3개가 같은 가락을 시간차로 연주하고 지나간 길이 무늬로 남는다. 주인 확인 전. 만드는 법: `python3 canon.data.py` 후 `PG=canon.html python3 r2.py 결과.mp4`.
