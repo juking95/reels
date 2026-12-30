@@ -15,7 +15,7 @@ def place(wav,items,quiet=()):
     f=wave.open(wav);n=f.getnframes();y=np.frombuffer(f.readframes(n),'<i2').reshape(-1,2)/32768;f.close();y=y.copy();t=np.arange(n)/48000
     for b,e,k in quiet:y*=(1-(1-k)*np.clip((t-b)/.12,0,1)*np.clip((e-t)/.25,0,1))[:,None]
     for t,x,g,pan in items:
-        x=x/np.sqrt(np.mean(x[np.abs(x)>.03]**2))*.13*g
+        e=np.sqrt(np.convolve(x**2,np.ones(2400)/2400,'same'));x=x/np.percentile(e,80)*.11*g  # 말소리 구간의 크기를 맞춘다
         for ch in (0,1):
             q=(pan if ch else -pan);d=int(48000*(.0006*max(0,-q)));s=int(t*48000)+d;m=min(len(x),n-s);y[s:s+m,ch]+=x[:m]*(1+.75*q)/1.2
     y=np.tanh(y*1.05)/1.05;y*=min(1,.9/np.abs(y).max())
