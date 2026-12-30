@@ -1,0 +1,5 @@
+// 작은 2D 물리: 공끼리, 선분, 못과 부딪힌다. 결과를 파일로 저장해 화면과 소리가 같은 자료를 쓴다.
+exports.rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+exports.seg=(b,a,c,e,vx=0,vy=0)=>{const dx=c[0]-a[0],dy=c[1]-a[1],L=dx*dx+dy*dy,q=Math.max(0,Math.min(1,((b.x-a[0])*dx+(b.y-a[1])*dy)/L)),nx=b.x-a[0]-dx*q,ny=b.y-a[1]-dy*q,d=Math.hypot(nx,ny);if(d>=b.r||d<1e-6)return 0;const x=nx/d,y=ny/d,p=(b.vx-vx)*x+(b.vy-vy)*y;b.x+=x*(b.r-d);b.y+=y*(b.r-d);if(p<0){b.vx-=(1+e)*p*x;b.vy-=(1+e)*p*y}return Math.max(0,-p)};
+exports.peg=(b,p,e)=>{const nx=b.x-p[0],ny=b.y-p[1],d=Math.hypot(nx,ny),R=b.r+p[2];if(d>=R||d<1e-6)return 0;const x=nx/d,y=ny/d,v=b.vx*x+b.vy*y;b.x+=x*(R-d);b.y+=y*(R-d);if(v<0){b.vx-=(1+e)*v*x;b.vy-=(1+e)*v*y}return Math.max(0,-v)};
+exports.pair=(a,b,e)=>{const nx=b.x-a.x,ny=b.y-a.y,R=a.r+b.r,d2=nx*nx+ny*ny;if(d2>=R*R||d2<1e-6)return 0;const d=Math.sqrt(d2),x=nx/d,y=ny/d,k=(R-d)/2;a.x-=x*k;a.y-=y*k;b.x+=x*k;b.y+=y*k;const p=(b.vx-a.vx)*x+(b.vy-a.vy)*y;if(p<0){const j=-(1+e)*p/2;a.vx-=j*x;a.vy-=j*y;b.vx+=j*x;b.vy+=j*y}return Math.max(0,-p)};

@@ -54,3 +54,14 @@
 - 관찰: 어두운 화면에 공 하나와 가는 줄 수백 개. "CAN IT REACH 8192?"라는 질문으로 시작. 공이 줄을 끊으며 오르내림. DAY 번호로 이어 감. 말이 없어 어느 나라 사람이나 본다.
 - 조사: 비슷한 채널과 제작 도구가 많다(경쟁 큼). 유튜브는 틀로 찍어낸 듯 반복되는 영상에 광고 수익을 주지 않는다. 쇼츠 단가는 낮다. 그래서 매번 규칙과 곡, 결말을 바꾼다.
 - 우리 식: 튈 때마다 저작권이 끝난 클래식 곡의 다음 음이 난다. 첫 시안 satisfy/ (엘리제를 위하여), videos/yt-bounce-elise.mp4. 주인 확인 전.
+
+## 주인 추천 (2026-12-31): 소리가 음악이 되는 영상
+- DgSXwyFI4t1 ring_escape0: 고리 2000개를 공이 탈출하며 노래(좋아요 168만, 댓글 6,899)
+- DhOPa4ZhWqp methodmath.qa: 자를 튕기는 길이를 줄이면 음이 되고 노래가 됨, "wait for the song"(좋아요 73만)
+- DhMnv6BBAMY sansoiimaginations: 게임 음악을 파트별로 하나씩 들려준 뒤 합침(좋아요 24만). 유명 게임 곡은 저작권이 있어 우리는 쓰지 않음
+- DebxdxQCO6O thel.ab67: 원자로 상태를 수식과 소리로, 하나씩 쌓음(좋아요 110만, 댓글 1.6만)
+- Dhc9ymUIQbW yourhandjustdid.kr: 리듬 게임처럼 따라 두드리면 끝에 무슨 일인지 밝힘(좋아요 1.8만)
+- DgSG4Vlov4s bouncyphysics: 공 6개가 파트별로 쌓이며 곡 맞히기(좋아요 9.5만, 댓글 3,303)
+- 공통점: 평범한 것이 소리가 됨 → 하나씩 쌓임 → 마지막에 완성이나 정답. 질문으로 댓글을 부름. (모두 화면만 넘겨 보았고 소리는 못 들음)
+- **주인 방향(2026-12-31): 꼭 공이 아니어도 되니 우리만의 것을 새로 창작한다.** 첫 창작 시안: 잠 못 드는 아파트(videos/yt-sleepless-building.mp4, satisfy/dots.html#night). 눈 달린 동그란 이웃들과 화난 달님이 우리 캐릭터. 곡은 저작권이 끝난 것만(그리그 산왕의 궁전에서).
+- 다른 시안: 물컵 연주(yt-water-glasses), 하트 친구(yt-heart-friends), 집까지 달리기(yt-race-home). 만드는 법: satisfy/ 폴더, `PG=dots.html#이름 python3 r2.py 결과.mp4`, 움직임 계산은 `node 이름.sim.js`나 `python3 night.data.py`.
