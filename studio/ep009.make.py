@@ -1,5 +1,5 @@
 import json
-b=json.load(open('work/ep9base.json'));h=b['head']
+b=json.load(open('ep009.base.json'));h=b['head']
 def r(a,c):
     global h
     assert h.count(a)==1,a;h=h.replace(a,c)
