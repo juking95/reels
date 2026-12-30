@@ -93,6 +93,6 @@ if(i>=19)dark=1;
 dr.forEach((g,k)=>g.position.x=(k?1:-1)*(.48+.92*op));hands();
 r.shadowMap.needsUpdate=true;if(!dark)r.render(S,cam);$('#bk').style.display=dark?'block':'none';$('#bk').querySelector('small').style.opacity=C((u-.7)/.3);$('#ti').style.visibility=dark?'hidden':'visible';
 $('#vg').style.background=`radial-gradient(110% 70% at 50% 55%,#0000 45%,#000${vg} 100%)`+(red?`,rgba(255,20,30,${red})`:'');
-let cs='',cr=0;VO.forEach(([a,d,c,w])=>{if(t>=a-.05&&t<a+d+.35){const n=c.reduce((s,x)=>s+x.length,0);let z=a;c.forEach((x,k)=>{const e=z+d*x.length/n;if(t>=z-.05&&(t<e-.05||k==c.length-1)){cs=x;cr=w;draw.k=t-z}z=e})}});if(dark)cs='';$('#cp').textContent=cs;$('#cp').className='a'+['',' r',' g',' k'][cr];$('#cp').style.transform=`translateY(${HP.visible||SH.visible?230:60}px) scale(${.88+.12*back(C(((draw.k||0)+.05)/.16))})`}
+let cs='',cr=0;VO.forEach(([a,d,c,w])=>{if(t>=a-.05&&t<a+d+.35){const n=c.reduce((s,x)=>s+x.length,0);let z=a;c.forEach((x,k)=>{const e=z+d*x.length/n;if(t>=z-.05&&(t<e-.05||k==c.length-1)){cs=x;cr=w;draw.k=t-z}z=e})}});if(t>=22.05&&t<T[12]-.03){cs='무서워?';cr=2;draw.k=t-22.05}if(dark)cs='';$('#cp').textContent=cs;$('#cp').className='a'+['',' r',' g',' k'][cr];$('#cp').style.transform=`translateY(${HP.visible||SH.visible?230:60}px) scale(${.88+.12*back(C(((draw.k||0)+.05)/.16))})`}
 function hands(){}
 </script>
