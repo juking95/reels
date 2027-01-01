@@ -15,7 +15,7 @@ def init(k):
     f=pathlib.Path(f'ep{k}.en.json');assert not f.exists(),f'{f} 이미 있음'
     f.write_text(json.dumps(dict(src='',out='',title='',end=['',''],y=1464,cut=d['T'][-2],total=d['T'][-1],lines=[dict(t=v[:2],ko=v[2],en='',c='w') for v in d['VO']],extra=[]),ensure_ascii=False,indent=1));print(f)
 def go(k):
-    F=ImageFont.truetype('ensub.ttf',100);size=lambda x,top=66,w=950:min(top,int(w/(F.getlength(x)/100)*1.19))
+    F=ImageFont.truetype('ensub.ttf',100);size=lambda x,top=66,w=950:min(top,int(w/(max(F.getlength(q) for q in x.split('\\N'))/100)*1.19))
     ts=lambda t:'%d:%02d:%05.2f'%(t//3600,t%3600//60,t%60)
     e=json.load(open(f'ep{k}.en.json'));L=sorted(e['lines']+e['extra'],key=lambda l:l['t'][0])
     assert e['src'] and e['out'] and e['title'] and all(l['en'] for l in L),'비어 있는 칸이 있음'
@@ -28,7 +28,7 @@ def go(k):
         a=max(0,l['t'][0]-.05);b=min(l['t'][0]+l['t'][1]+.35,e['cut'])
         if i+1<len(L):b=min(b,L[i+1]['t'][0]-.05)
         R.append(f"0,{ts(a)},{ts(b)},S,{{\\pos(540,{l.get('y',e['y'])})\\fs{size(l['en'])}\\c&H{COL[l['c']]}&}}{l['en']}")
-    R.append(f"0,{ts(e['cut']+.7)},{ts(e['total'])},S,{{\\pos(540,{e.get('end_y',1230)})\\fs58\\fad(250,0)}}"+'\\N'.join(e['end']))
+    if any(e['end']):R.append(f"0,{ts(e['cut']+.7)},{ts(e['total'])},S,{{\\pos(540,{e.get('end_y',1230)})\\fs58\\fad(250,0)}}"+'\\N'.join(e['end']))
     pathlib.Path('work').mkdir(exist_ok=True);open(f'work/en{k}.ass','w').write(H+'\n'.join('Dialogue: '+x for x in R)+'\n')
     out=sys.argv[2] if len(sys.argv)>2 else f"../videos/{e['out']}.mp4"
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f"../videos/{e['src']}.mp4",'-vf',f'ass=work/en{k}.ass:fontsdir=.','-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','copy','-movflags','+faststart',out],check=True);print(out)
