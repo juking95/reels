@@ -1,0 +1,141 @@
+{
+ "src": "horror-yagwang",
+ "out": "yt-horror-04-shoe-ghost",
+ "title": "Yagwanggwi, the Korean ghost that steals shoes",
+ "end": [
+  "Where are your shoes tonight?",
+  "If they're outside, bring them in now."
+ ],
+ "y": 1464,
+ "lines": [
+  {
+   "t": [
+    0.35,
+    2.35
+   ],
+   "ko": "이 층에는 신발을 훔치는 귀신이 산다",
+   "en": "On this floor lives a ghost that steals shoes.",
+   "c": "w"
+  },
+  {
+   "t": [
+    3.05,
+    1.71
+   ],
+   "ko": "신어 보고 맞으면 가져간다",
+   "en": "It tries them on. If they fit, it takes them.",
+   "c": "w"
+  },
+  {
+   "t": [
+    5.05,
+    2.34
+   ],
+   "ko": "뺏긴 사람은 일 년 내내 운이 없다",
+   "en": "Lose your shoes, and you're cursed for a year.",
+   "c": "w"
+  },
+  {
+   "t": [
+    7.75,
+    2.5
+   ],
+   "ko": "신발은 안에 두고 문에 체를 걸어라",
+   "en": "\"Keep your shoes in. Hang a sieve on the door.\"",
+   "c": "c"
+  },
+  {
+   "t": [
+    10.54,
+    2.36
+   ],
+   "ko": "구멍을 세다가 닭이 울면 돌아간다",
+   "en": "It counts the holes until the rooster crows.",
+   "c": "w"
+  },
+  {
+   "t": [
+    13.3,
+    1.85
+   ],
+   "ko": "그날 밤 문밖에서 소리가 났다",
+   "en": "That night, I heard something at my door.",
+   "c": "w"
+  },
+  {
+   "t": [
+    15.5,
+    1.64
+   ],
+   "ko": "하나… 둘… 셋…",
+   "en": "\"One... two... three...\"",
+   "c": "r"
+  },
+  {
+   "t": [
+    17.49,
+    0.92
+   ],
+   "ko": "또 틀렸네",
+   "en": "\"Lost count again...\"",
+   "c": "r"
+  },
+  {
+   "t": [
+    18.81,
+    1.33
+   ],
+   "ko": "나는 아침만 기다렸다",
+   "en": "All I could do was wait for morning.",
+   "c": "w"
+  },
+  {
+   "t": [
+    20.59,
+    1.44
+   ],
+   "ko": "꼬끼오",
+   "en": "Cock-a-doodle-doo!",
+   "c": "y"
+  },
+  {
+   "t": [
+    22.53,
+    2.51
+   ],
+   "ko": "살았다 신발을 신고 문을 열었다",
+   "en": "Safe! I put on my shoes and opened the door.",
+   "c": "w"
+  },
+  {
+   "t": [
+    25.79,
+    1.92
+   ],
+   "ko": "그런데 우리 아파트에 닭이 있었나?",
+   "en": "Wait... does my apartment have a rooster?",
+   "c": "w"
+  },
+  {
+   "t": [
+    28.41,
+    1.17
+   ],
+   "ko": "꼬끼오",
+   "en": "\"Cock-a-doodle-doo...\"",
+   "c": "r"
+  },
+  {
+   "t": [
+    30.13,
+    1.69
+   ],
+   "ko": "그 신발 신어 봐도 돼?",
+   "en": "\"Can I try on those shoes?\"",
+   "c": "r"
+  }
+ ],
+ "extra": [],
+ "cut": 33.18,
+ "total": 35.88
+}

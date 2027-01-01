@@ -1,0 +1,204 @@
+{
+ "src": "horror-elevator",
+ "out": "yt-horror-03-elevator",
+ "title": "The elevator that sinks when you lie",
+ "end": [
+  "Who was the liar?",
+  "Listen to the voice on the phone again."
+ ],
+ "y": 1464,
+ "lines": [
+  {
+   "t": [
+    0.4,
+    2.01
+   ],
+   "ko": "거짓말하면 내려가는 엘리베이터",
+   "en": "Tell a lie, and this elevator goes down.",
+   "c": "w"
+  },
+  {
+   "t": [
+    2.66,
+    1.63
+   ],
+   "ko": "진실을 말하면 올라간다",
+   "en": "Tell the truth, and it goes up.",
+   "c": "w"
+  },
+  {
+   "t": [
+    4.69,
+    2.65
+   ],
+   "ko": "야근 끝나고 탔는데 엄마한테 전화가 왔다",
+   "en": "I got in after working late. Mom called.",
+   "c": "w"
+  },
+  {
+   "t": [
+    7.69,
+    1.04
+   ],
+   "ko": "밥은 먹었어?",
+   "en": "\"Did you eat?\"",
+   "c": "c"
+  },
+  {
+   "t": [
+    8.93,
+    0.68
+   ],
+   "ko": "응, 먹었어",
+   "en": "\"Yeah, I ate.\"",
+   "c": "y"
+  },
+  {
+   "t": [
+    9.91,
+    1.84
+   ],
+   "ko": "거짓말이었다 지하 1층",
+   "en": "That was a lie. Basement 1.",
+   "c": "w"
+  },
+  {
+   "t": [
+    12.1,
+    1.2
+   ],
+   "ko": "회사는 안 힘들어?",
+   "en": "\"Isn't work too hard?\"",
+   "c": "c"
+  },
+  {
+   "t": [
+    13.5,
+    0.95
+   ],
+   "ko": "하나도 안 힘들어",
+   "en": "\"Not hard at all.\"",
+   "c": "y"
+  },
+  {
+   "t": [
+    14.75,
+    2.33
+   ],
+   "ko": "지하 2층 이 건물의 맨 아래",
+   "en": "Basement 2. The lowest floor there is.",
+   "c": "w"
+  },
+  {
+   "t": [
+    17.43,
+    1.42
+   ],
+   "ko": "정말 괜찮은 거지?",
+   "en": "\"Are you sure you're okay?\"",
+   "c": "c"
+  },
+  {
+   "t": [
+    19.09,
+    0.88
+   ],
+   "ko": "그럼, 괜찮아",
+   "en": "\"Of course. I'm fine.\"",
+   "c": "y"
+  },
+  {
+   "t": [
+    20.43,
+    1.39
+   ],
+   "ko": "없는 층에서 문이 열렸다",
+   "en": "The doors opened on a floor that doesn't exist.",
+   "c": "w"
+  },
+  {
+   "t": [
+    23.11,
+    1.84
+   ],
+   "ko": "엄마, 사실은 나 너무 무서워",
+   "en": "\"Mom... I'm actually so scared.\"",
+   "c": "y"
+  },
+  {
+   "t": [
+    25.35,
+    1.37
+   ],
+   "ko": "그제야 올라가기 시작했다",
+   "en": "Only then did it start going up.",
+   "c": "w"
+  },
+  {
+   "t": [
+    27.12,
+    2.66
+   ],
+   "ko": "무서워하지 마 엄마잖아",
+   "en": "\"Don't be scared. It's Mom.\"",
+   "c": "c"
+  },
+  {
+   "t": [
+    30.48,
+    1.49
+   ],
+   "ko": "엘리베이터가 다시 내려갔다",
+   "en": "The elevator went down again.",
+   "c": "w"
+  },
+  {
+   "t": [
+    32.47,
+    1.48
+   ],
+   "ko": "나는 아무 말도 안 했는데",
+   "en": "But I didn't say anything.",
+   "c": "w"
+  },
+  {
+   "t": [
+    34.55,
+    2
+   ],
+   "ko": "그때 전화가 한 통 더 걸려 왔다",
+   "en": "Then a second call came in. From MOM.",
+   "c": "w"
+  },
+  {
+   "t": [
+    37.55,
+    0.94
+   ],
+   "ko": "받지 마",
+   "en": "\"Don't answer it.\"",
+   "c": "r"
+  },
+  {
+   "t": [
+    39.35,
+    0.75
+   ],
+   "ko": "걸렸네?",
+   "en": "\"Gotcha.\"",
+   "c": "r"
+  }
+ ],
+ "extra": [
+  {
+   "t": [
+    22.05,
+    0.8200000000000003
+   ],
+   "en": "\"Scared?\"",
+   "c": "r"
+  }
+ ],
+ "cut": 41.45,
+ "total": 44.15
+}

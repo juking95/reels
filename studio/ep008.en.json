@@ -1,0 +1,141 @@
+{
+ "src": "AI-story-02",
+ "out": "yt-horror-02-diary",
+ "title": "The house where AI writes tomorrow's diary 2",
+ "end": [
+  "Watch the morning scene again.",
+  "Someone is by the window."
+ ],
+ "y": 1420,
+ "lines": [
+  {
+   "t": [
+    0.45,
+    3.25
+   ],
+   "ko": "내일 일기를 써 주는 AI가 백지를 뽑았다",
+   "en": "The AI's diary for tomorrow came out blank.",
+   "c": "w"
+  },
+  {
+   "t": [
+    4.05,
+    1.44
+   ],
+   "ko": "나는 뒤돌아보지 않았다",
+   "en": "I didn't look behind me.",
+   "c": "w"
+  },
+  {
+   "t": [
+    5.79,
+    1.38
+   ],
+   "ko": "대신 로봇 화면을 봤다",
+   "en": "I looked at the robot's screen instead.",
+   "c": "w"
+  },
+  {
+   "t": [
+    7.72,
+    1.4
+   ],
+   "ko": "내 뒤에 내가 서 있었다",
+   "en": "Behind me stood... me.",
+   "c": "w"
+  },
+  {
+   "t": [
+    9.87,
+    1.74
+   ],
+   "ko": "내일은 이제 내가 살게",
+   "en": "\"I'll be the one living tomorrow.\"",
+   "c": "r"
+  },
+  {
+   "t": [
+    12.26,
+    1.21
+   ],
+   "ko": "그래서 백지였던 거다",
+   "en": "That's why the page was blank.",
+   "c": "w"
+  },
+  {
+   "t": [
+    13.78,
+    1.63
+   ],
+   "ko": "내일의 나는 내가 아니니까",
+   "en": "Because tomorrow's me isn't me.",
+   "c": "w"
+  },
+  {
+   "t": [
+    15.96,
+    1.78
+   ],
+   "ko": "그런데 일기는 틀린 적이 없다",
+   "en": "But the diary is never wrong.",
+   "c": "w"
+  },
+  {
+   "t": [
+    18.14,
+    1.4
+   ],
+   "ko": "나는 백지에 직접 썼다",
+   "en": "So I wrote on the blank page myself.",
+   "c": "w"
+  },
+  {
+   "t": [
+    19.99,
+    2.18
+   ],
+   "ko": "내일 아침 나는 혼자 눈을 뜬다",
+   "en": "\"Tomorrow morning, I wake up alone.\"",
+   "c": "w"
+  },
+  {
+   "t": [
+    22.77,
+    1.25
+   ],
+   "ko": "내일의 내가 사라졌다",
+   "en": "Tomorrow's me disappeared.",
+   "c": "w"
+  },
+  {
+   "t": [
+    24.82,
+    2.1
+   ],
+   "ko": "다음 날 아침 정말 혼자였다",
+   "en": "The next morning, I really was alone.",
+   "c": "w"
+  },
+  {
+   "t": [
+    27.63,
+    1.06
+   ],
+   "ko": "좋은 아침입니다",
+   "en": "\"Good morning.\"",
+   "c": "c"
+  },
+  {
+   "t": [
+    29.59,
+    0.67
+   ],
+   "ko": "두 분 다",
+   "en": "\"To both of you.\"",
+   "c": "c"
+  }
+ ],
+ "extra": [],
+ "cut": 31.76,
+ "total": 34.46
+}
