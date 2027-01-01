@@ -41,6 +41,12 @@ def mix(SFX,D,path,vo=(),turn=12.9,calm=None,hi0=23.4):
         elif k=='low':x=tt(2.4);add(fx,t,S(np.cumsum(np.linspace(74,41,len(x)))/sr)*np.exp(-x*1.7)*np.minimum(1,x*60),.5)
         elif k=='boom':x=tt(3);add(fx,t,S(np.cumsum(38+60*np.exp(-x*9))/sr)*np.exp(-x*1.6)+lp(ns(3),40)*np.exp(-x*5),.8)
         elif k=='creak':x=tt(1.15);p=np.cumsum(170+70*x+40*S(3.1*x)+25*r.normal(size=len(x)).cumsum()/900)/sr;add(fx,t,np.sign(S(p))*lp(np.abs(ns(1.15)),60)*np.sin(np.pi*x/1.15)*.5,.17,.5)
+        elif k=='chime':
+            for j,n in enumerate((88,84)):x=tt(1.5);add(fx,t+j*.34,(S(f(n)*x)+.35*S(2*f(n)*x)*np.exp(-x*4)+.12*S(4*f(n)*x)*np.exp(-x*8))*np.exp(-x*3.2)*np.minimum(1,x*400),.17,-.1)
+        elif k=='ding':x=tt(.9);add(fx,t,(S(1568*x)+.4*S(3136*x))*np.exp(-x*6)*np.minimum(1,x*600),.16)
+        elif k=='drop':x=tt(.12);add(fx,t,S(np.cumsum(700+1500*(x/.12)**2)/sr)*np.exp(-x*30),.2,r.random()-.5)
+        elif k=='slide':x=tt(.55);add(fx,t,lp(ns(.55),30)*np.sin(np.pi*x/.55)**.7,.5)
+        elif k=='hum':x=tt(3);add(fx,t,(S(120*x)+.5*S(240*x)+.25*S(360*x))*np.minimum(1,x*4)*np.minimum(1,(3-x)*4),.045)
         elif k=='flick':x=tt(.13);add(fx,t,np.sign(S(120*x))*ns(.13)*np.exp(-x*20),.12)
         elif k=='paper':w=ns(.6);x=tt(.6);add(fx,t,(w-lp(w,7))*np.abs(S(3.2*x+.1))*np.sin(np.pi*x/.6),.16)
         elif k=='step':x=tt(.3);add(fx,t,S(62*x)*np.exp(-x*20)+lp(ns(.3),22)*np.exp(-x*26)*1.5,.55,.1);
