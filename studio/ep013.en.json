@@ -1,0 +1,161 @@
+{
+ "src": "horror-lostface2",
+ "out": "yt-horror-05-lostface2",
+ "title": "Midnight at the lost and found",
+ "title_y": 212,
+ "title_end": 1.95,
+ "end": [
+  "Is the face you’re wearing really yours?",
+  "A or B? Tell me below."
+ ],
+ "end_y": 1520,
+ "y": 1458,
+ "cut": 35.53,
+ "total": 38.730000000000004,
+ "lines": [
+  {
+   "t": [
+    0.3,
+    1.76
+   ],
+   "ko": "제 얼굴을 찾으러 왔어요",
+   "en": "I'm here to find my face.",
+   "c": "c",
+   "y": 1172
+  },
+  {
+   "t": [
+    3.01,
+    3.32
+   ],
+   "ko": "이곳의 규칙은 하나 특징을 맞히면 돌려준다",
+   "en": "One rule: describe it, and it's yours.",
+   "c": "w",
+   "y": 1458
+  },
+  {
+   "t": [
+    6.72,
+    1.1
+   ],
+   "ko": "얼굴이 어떻게 생겼죠?",
+   "en": "What does it look like?",
+   "c": "y",
+   "y": 1172
+  },
+  {
+   "t": [
+    8.18,
+    2.24
+   ],
+   "ko": "왼쪽 눈 밑에 점이 있어요",
+   "en": "It has a mole under the left eye.",
+   "c": "c",
+   "y": 1172
+  },
+  {
+   "t": [
+    10.87,
+    2.49
+   ],
+   "ko": "장부에 정말 있었다 7번 상자",
+   "en": "It really was in our log. Box No. 7.",
+   "c": "w",
+   "y": 1458
+  },
+  {
+   "t": [
+    14.1,
+    1.53
+   ],
+   "ko": "그런데 상자가 비어 있었다",
+   "en": "But the box was empty.",
+   "c": "w",
+   "y": 1458
+  },
+  {
+   "t": [
+    16.04,
+    1.88
+   ],
+   "ko": "뚜껑 거울에 내 얼굴이 비쳤다",
+   "en": "The mirror inside showed my face.",
+   "c": "w",
+   "y": 1458
+  },
+  {
+   "t": [
+    18.92,
+    0.68
+   ],
+   "ko": "찾았다",
+   "en": "Found it.",
+   "c": "r",
+   "y": 1458
+  },
+  {
+   "t": [
+    20.55,
+    1.79
+   ],
+   "ko": "그거… 제 얼굴이에요",
+   "en": "That's... my face.",
+   "c": "r",
+   "y": 1458
+  },
+  {
+   "t": [
+    26.84,
+    1.39
+   ],
+   "ko": "나는 규칙대로 돌려줬다",
+   "en": "I followed the rule. I gave it back.",
+   "c": "w",
+   "y": 1458
+  },
+  {
+   "t": [
+    29.73,
+    2.02
+   ],
+   "ko": "다음 날 밤 나도 그 창구에 갔다",
+   "en": "The next night, I went to that window too.",
+   "c": "w",
+   "y": 1172
+  },
+  {
+   "t": [
+    32.25,
+    1.78
+   ],
+   "ko": "제 얼굴을 찾으러 왔어요",
+   "en": "I'm here to find my face.",
+   "c": "r",
+   "y": 1172
+  }
+ ],
+ "extra": [],
+ "fix": [
+  [
+   22.95,
+   26.62,
+   424,
+   58,
+   "What would you do?"
+  ],
+  [
+   23.25,
+   26.62,
+   1380,
+   54,
+   "A. Give the face back"
+  ],
+  [
+   23.4,
+   26.62,
+   1612,
+   54,
+   "B. Pretend you don’t know"
+  ]
+ ]
+}
