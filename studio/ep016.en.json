@@ -1,0 +1,140 @@
+{
+ "src": "horror-photobooth",
+ "out": "yt-horror-photobooth",
+ "title": "If the You on Screen Smiles First, Get Out",
+ "title_y": 512,
+ "title_end": 2.5,
+ "end": [
+  "Watch shot one again.",
+  "Who smiled first?"
+ ],
+ "end_y": 1570,
+ "y": 1478,
+ "cut": 34.34,
+ "total": 37.74,
+ "lines": [
+  {
+   "t": [
+    0.15,
+    2.14
+   ],
+   "ko": "화면 속 내가 먼저 웃으면 나가세요",
+   "en": "If the you on screen smiles first, get out.",
+   "c": "c"
+  },
+  {
+   "t": [
+    2.69,
+    1.75
+   ],
+   "ko": "새벽 세 시 무인 사진관",
+   "en": "3 a.m. A self-service photo booth.",
+   "c": "w"
+  },
+  {
+   "t": [
+    4.69,
+    1.6
+   ],
+   "ko": "기계가 그렇게 말했다",
+   "en": "That's what the machine told me.",
+   "c": "w"
+  },
+  {
+   "t": [
+    6.74,
+    1.81
+   ],
+   "ko": "첫 번째 컷 같이 웃었다",
+   "en": "Shot one. We both smiled.",
+   "c": "w",
+   "y": 890
+  },
+  {
+   "t": [
+    9.55,
+    1.87
+   ],
+   "ko": "두 번째 컷 또 같이 웃었다",
+   "en": "Shot two. We both smiled again.",
+   "c": "w",
+   "y": 890
+  },
+  {
+   "t": [
+    12.42,
+    1.94
+   ],
+   "ko": "세 번째는 일부러 웃지 않았다",
+   "en": "Shot three. I didn't smile, on purpose.",
+   "c": "w"
+  },
+  {
+   "t": [
+    15.86,
+    1.92
+   ],
+   "ko": "그런데 화면 속 내가 웃고 있었다",
+   "en": "But the me on the screen... was smiling.",
+   "c": "w",
+   "y": 1555
+  },
+  {
+   "t": [
+    18.78,
+    0.71
+   ],
+   "ko": "이제 봤어?",
+   "en": "You noticed just now?",
+   "c": "r",
+   "y": 1560
+  },
+  {
+   "t": [
+    20.19,
+    1.5
+   ],
+   "ko": "규칙대로 바로 뛰쳐나왔다",
+   "en": "I followed the rule and ran out.",
+   "c": "w"
+  },
+  {
+   "t": [
+    22.19,
+    1.8
+   ],
+   "ko": "그런데 간판 글씨가 거꾸로였다",
+   "en": "But the sign was backwards.",
+   "c": "w"
+  },
+  {
+   "t": [
+    24.59,
+    2.78
+   ],
+   "ko": "사진 속 나는 한 컷마다 가까워지고 있었다",
+   "en": "In every photo, I was getting closer.",
+   "c": "w"
+  },
+  {
+   "t": [
+    28.07,
+    2.11
+   ],
+   "ko": "먼저 웃은 쪽이… 나가는 거야",
+   "en": "Whoever smiles first... gets out.",
+   "c": "r",
+   "y": 1560
+  },
+  {
+   "t": [
+    32.17,
+    1.47
+   ],
+   "ko": "이용해 주셔서 감사합니다",
+   "en": "Thank you for visiting.",
+   "c": "c"
+  }
+ ],
+ "extra": []
+}
