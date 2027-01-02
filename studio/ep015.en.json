@@ -1,0 +1,146 @@
+{
+ "src": "horror-tunnel",
+ "out": "yt-horror-tunnel",
+ "title": "Don't Breathe in This Tunnel",
+ "title_y": 508,
+ "title_end": 3.2,
+ "end": [
+  "Go back and watch",
+  "the tunnel wall."
+ ],
+ "end_y": 1548,
+ "y": 1478,
+ "cut": 34.69,
+ "total": 38.09,
+ "lines": [
+  {
+   "t": [
+    0.15,
+    1.29
+   ],
+   "ko": "손님, 숨 쉬지 마세요",
+   "en": "Sir, don't breathe.",
+   "c": "y"
+  },
+  {
+   "t": [
+    1.89,
+    2.76
+   ],
+   "ko": "이 터널에서 숨을 쉬면 밖으로 못 나간다",
+   "en": "Breathe in this tunnel, and you never get out.",
+   "c": "w"
+  },
+  {
+   "t": [
+    5.05,
+    1.38
+   ],
+   "ko": "나는 숨을 꾹 참았다",
+   "en": "I held my breath.",
+   "c": "w"
+  },
+  {
+   "t": [
+    6.88,
+    2.52
+   ],
+   "ko": "잘하시네요 구백 미터만 가면 돼요",
+   "en": "You're doing great. Only 900 meters.",
+   "c": "y"
+  },
+  {
+   "t": [
+    9.9,
+    1.28
+   ],
+   "ko": "오백 미터 백 미터",
+   "en": "500 meters... 100 meters...",
+   "c": "w"
+  },
+  {
+   "t": [
+    12.18,
+    1.65
+   ],
+   "ko": "그런데 출구가 다시 멀어졌다",
+   "en": "Then the exit slid away again.",
+   "c": "w"
+  },
+  {
+   "t": [
+    14.53,
+    1.21
+   ],
+   "ko": "손님, 숨 쉬셨어요?",
+   "en": "Sir... did you breathe?",
+   "c": "y"
+  },
+  {
+   "t": [
+    16.24,
+    0.8
+   ],
+   "ko": "나는 아니었다",
+   "en": "It wasn't me.",
+   "c": "w"
+  },
+  {
+   "t": [
+    17.49,
+    1.21
+   ],
+   "ko": "옆자리도 비어 있었다",
+   "en": "The seat next to me was empty.",
+   "c": "w"
+  },
+  {
+   "t": [
+    19.3,
+    2.15
+   ],
+   "ko": "김이 서린 건 운전석 창문이었다",
+   "en": "The fogged window was the driver's.",
+   "c": "w"
+  },
+  {
+   "t": [
+    22.04,
+    2.37
+   ],
+   "ko": "기사님은 처음부터 계속 말하고 있었다",
+   "en": "He'd been talking the whole time.",
+   "c": "w"
+  },
+  {
+   "t": [
+    25.62,
+    2.08
+   ],
+   "ko": "맞아요… 저는 못 나가요",
+   "en": "That's right... I can't get out.",
+   "c": "r",
+   "y": 1500
+  },
+  {
+   "t": [
+    28.5,
+    1.24
+   ],
+   "ko": "이제… 같이 있어요",
+   "en": "So now... stay with me.",
+   "c": "r",
+   "y": 1500
+  },
+  {
+   "t": [
+    32.84,
+    1.35
+   ],
+   "ko": "목적지에 도착했습니다",
+   "en": "You have arrived at your destination.",
+   "c": "c"
+  }
+ ],
+ "extra": []
+}
